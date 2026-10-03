@@ -10,7 +10,7 @@ def sweep_method(h):
     N = int(round(1.0 / h))
     x = np.array([1.0 + i * h for i in range(N + 1)])
 
-    # Одномерных массива коэффициентов
+    # Массивы коэффициентов
     a = np.zeros(N + 1)
     b = np.zeros(N + 1)
     c = np.zeros(N + 1)
