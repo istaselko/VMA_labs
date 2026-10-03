@@ -64,21 +64,21 @@ h2 = 0.02
 x_2h, y_2h = sweep_method(h2)
 x_h, y_h = sweep_method(h)
 
-# Сравнение с точным решением и вычисление погрешности
+# Вычисление погрешности
 u_h = u_exact(x_h)
-norm_error = np.max(np.abs(u_h - y_h))
-print(f"Погрешность ||u - y^h||_wh = {norm_error:.6e}")
+error1 = np.max(np.abs(u_h - y_h))
+print(f"Погрешность ||u - y^h||_wh = {error1:.4e}")
 
 # Оценка погрешности
-runge_error = (1.0 / 3.0) * np.max(np.abs(y_2h - y_h[::2]))
-print(f"Оценка 1/3 * ||y^2h - y^h||_w2h = {runge_error:.6e}")
+error2 = (1.0 / 3.0) * np.max(np.abs(y_2h - y_h[::2]))
+print(f"Оценка 1/3 * ||y^2h - y^h||_w2h = {error2:.4e}")
 
-# Построение графиков
-x_dense = np.linspace(1.0, 2.0, 652)
-u_dense = u_exact(x_dense)
+# Графики
+x_dots = np.linspace(1.0, 2.0, 652)
+u_dots = u_exact(x_dots)
 
 plt.figure(figsize=(9, 6))
-plt.plot(x_dense, u_dense, "g-", label="Точное решение $u(x) = 1/x^2$")
+plt.plot(x_dots, u_dots, "g-", label="Точное решение $u(x) = 1/x^2$")
 plt.plot(x_h, y_h, "rp", markersize=6, alpha=0.5, label="Численное решение $y^h$ ($h=0.01$)")
 
 plt.title("Сравнение точного и численного решений")
